@@ -1,0 +1,39 @@
+service: billing-service
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  stage: prod
+  environment:
+    SERVICE_NAME: billing
+    WEBHOOK_SECRET: whsec_hardcoded_sample
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - sqs:SendMessage
+          Resource: arn:aws:sqs:us-east-1:123456789012:billing-events
+
+functions:
+  chargeInvoice:
+    handler: src/charge.handler
+    timeout: 30
+    memorySize: 512
+    events:
+      - httpApi:
+          path: /v1/charge
+          method: post
+          cors: true
+      - schedule:
+          rate: rate(1 hour)
+
+  legacyReport:
+    handler: src/report.handler
+    runtime: nodejs16.x
+    events:
+      - http:
+          path: /v1/report
+          method: get
+          authorizer: aws_iam

@@ -1,0 +1,61 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Orders API SAM template
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        STAGE: prod
+        ORDERS_TABLE: !Ref OrdersTable
+  Api:
+    Cors:
+      AllowOrigin: "'*'"
+
+Resources:
+  CreateOrderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/orders.create
+      Runtime: python3.8
+      Timeout: 600
+      MemorySize: 512
+      Environment:
+        Variables:
+          STRIPE_API_KEY: sk_live_demo_hardcoded_123
+          LOG_LEVEL: info
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - s3:*
+                - dynamodb:PutItem
+              Resource: "*"
+      Events:
+        CreateOrderApi:
+          Type: Api
+          Properties:
+            Path: /orders
+            Method: post
+        OrdersQueue:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt OrdersQueue.Arn
+
+  GetOrderFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/orders.get
+      Runtime: nodejs20.x
+      Timeout: 15
+      MemorySize: 256
+      Events:
+        GetOrderApi:
+          Type: HttpApi
+          Properties:
+            Path: /orders/{id}
+            Method: get
+            Authorizer: JwtAuthorizer

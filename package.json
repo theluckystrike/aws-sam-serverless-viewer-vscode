@@ -1,0 +1,335 @@
+{
+  "name": "zovo-aws-sam-serverless-viewer",
+  "displayName": "AWS SAM & Serverless Viewer",
+  "description": "Inspect AWS SAM template.yaml, serverless.yml and samconfig.toml offline in VS Code: Lambda functions and runtimes, API Gateway routes, IAM policy wildcard audit, event triggers and env vars matrix with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/aws-sam-serverless-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/aws-sam-serverless-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/aws-sam-serverless-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "aws",
+    "sam",
+    "serverless",
+    "lambda",
+    "cloudformation",
+    "api-gateway",
+    "iam",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-samview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-samview.viewer",
+        "displayName": "AWS SAM & Serverless Viewer",
+        "selector": [
+          {
+            "filenamePattern": "template.yaml"
+          },
+          {
+            "filenamePattern": "template.yml"
+          },
+          {
+            "filenamePattern": "sam-template.yaml"
+          },
+          {
+            "filenamePattern": "sam-template.yml"
+          },
+          {
+            "filenamePattern": "serverless.yaml"
+          },
+          {
+            "filenamePattern": "serverless.yml"
+          },
+          {
+            "filenamePattern": "samconfig.toml"
+          },
+          {
+            "filenamePattern": "samconfig.yaml"
+          },
+          {
+            "filenamePattern": "samconfig.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSamview.openWith",
+        "title": "Open in AWS SAM & Serverless Viewer",
+        "category": "AWS SAM & Serverless Viewer",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "zovoSamview.openSample",
+        "title": "Open the Sample template.yaml",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.openWalkthrough",
+        "title": "Get Started",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.auditServerlessIam",
+        "title": "Audit AWS SAM & Serverless IAM & risks (Pro, 1 free try)",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.diffServerlessConfig",
+        "title": "Compare two SAM or Serverless configs (Pro, 1 free try)",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.exportServerlessMatrix",
+        "title": "Export Lambda, route & IAM matrix (Pro, 1 free try)",
+        "category": "AWS SAM & Serverless Viewer"
+      },
+      {
+        "command": "zovoSamview.zovoPro.auditServerlessIam",
+        "title": "Zovo Pro: Audit AWS SAM & Serverless IAM & risks"
+      },
+      {
+        "command": "zovoSamview.zovoPro.diffServerlessConfig",
+        "title": "Zovo Pro: Compare two SAM or Serverless configs"
+      },
+      {
+        "command": "zovoSamview.zovoPro.exportServerlessMatrix",
+        "title": "Zovo Pro: Export Lambda, route & IAM matrix"
+      },
+      {
+        "command": "zovoSamview.zovoTitle.auditServerlessIam",
+        "title": "Zovo Pro: Audit AWS SAM & Serverless IAM & risks"
+      },
+      {
+        "command": "zovoSamview.zovoTitle.diffServerlessConfig",
+        "title": "Zovo Pro: Compare two SAM or Serverless configs"
+      },
+      {
+        "command": "zovoSamview.zovoTitle.exportServerlessMatrix",
+        "title": "Zovo Pro: Export Lambda, route & IAM matrix"
+      },
+      {
+        "command": "zovoSamview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSamview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSamview.zovoTitle.auditServerlessIam",
+          "when": "activeCustomEditorId == 'zovo-samview.viewer' && config.zovoSamview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSamview.zovoTitle.diffServerlessConfig",
+          "when": "activeCustomEditorId == 'zovo-samview.viewer' && config.zovoSamview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSamview.zovoTitle.exportServerlessMatrix",
+          "when": "activeCustomEditorId == 'zovo-samview.viewer' && config.zovoSamview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSamview.openWith",
+          "when": "resourceFilename =~ /^(template\\.ya?ml|sam-template\\.ya?ml|serverless\\.ya?ml|samconfig\\.(toml|ya?ml))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSamview.zovoPro.auditServerlessIam",
+          "when": "resourceFilename =~ /^(template\\.ya?ml|sam-template\\.ya?ml|serverless\\.ya?ml|samconfig\\.(toml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoSamview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSamview.zovoPro.diffServerlessConfig",
+          "when": "resourceFilename =~ /^(template\\.ya?ml|sam-template\\.ya?ml|serverless\\.ya?ml|samconfig\\.(toml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoSamview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSamview.zovoPro.exportServerlessMatrix",
+          "when": "resourceFilename =~ /^(template\\.ya?ml|sam-template\\.ya?ml|serverless\\.ya?ml|samconfig\\.(toml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoSamview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSamview.auditServerlessIam",
+          "when": "config.zovoSamview.showProTools"
+        },
+        {
+          "command": "zovoSamview.diffServerlessConfig",
+          "when": "config.zovoSamview.showProTools"
+        },
+        {
+          "command": "zovoSamview.exportServerlessMatrix",
+          "when": "config.zovoSamview.showProTools"
+        },
+        {
+          "command": "zovoSamview.zovoPro.auditServerlessIam",
+          "when": "false"
+        },
+        {
+          "command": "zovoSamview.zovoPro.diffServerlessConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSamview.zovoPro.exportServerlessMatrix",
+          "when": "false"
+        },
+        {
+          "command": "zovoSamview.zovoTitle.auditServerlessIam",
+          "when": "false"
+        },
+        {
+          "command": "zovoSamview.zovoTitle.diffServerlessConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSamview.zovoTitle.exportServerlessMatrix",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AWS SAM & Serverless Viewer",
+      "properties": {
+        "zovoSamview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "AWS SAM and Serverless files up to this size open in AWS SAM & Serverless Viewer."
+        },
+        "zovoSamview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed Lambda functions, API routes, IAM policies and env vars shown on one page."
+        },
+        "zovoSamview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (IAM and risk audit, config diff and matrix export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSamview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 AWS SAM or Serverless files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSamview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.samview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSamview.start",
+        "title": "Get started with AWS SAM & Serverless Viewer",
+        "description": "Inspect template.yaml, serverless.yml and samconfig.toml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an AWS SAM or Serverless file",
+            "description": "Click any template.yaml, serverless.yml or samconfig.toml file in the Explorer, or run Open in AWS SAM & Serverless Viewer.\n[Open the sample template.yaml](command:zovoSamview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A template.yaml open in the viewer showing Lambda functions, API Gateway routes, IAM policy wildcard checks and environment variables."
+            },
+            "completionEvents": [
+              "onCommand:zovoSamview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
